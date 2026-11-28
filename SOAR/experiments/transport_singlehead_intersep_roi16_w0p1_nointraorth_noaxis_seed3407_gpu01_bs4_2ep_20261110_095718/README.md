@@ -1,0 +1,1 @@
+Single-head baseline + InterSep only, weight 0.1, ROI16. Same seed 3407, batch 4/GPU, 2 epochs, FP16, Polyak, data, initialization, and no IntraOrth/visual-axis settings as the w0.05 experiment; runs on GPUs 0,1.

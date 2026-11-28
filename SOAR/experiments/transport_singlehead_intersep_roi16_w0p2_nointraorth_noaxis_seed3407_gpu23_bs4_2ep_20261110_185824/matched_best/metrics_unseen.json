@@ -1,0 +1,37 @@
+{
+  "protocol": "Three coarse outputs. AP at IoU .50:.95; maxDets=1500; all images and predictions retained. Out-of-group GT ignored using ordinary IoU, not crowd IoA. No GT-assisted prediction filtering.",
+  "groups": {
+    "unseen": {
+      "vehicle": {
+        "gt": 1926,
+        "AP": 0.3447257229303076,
+        "AP50": 0.6630298167006331,
+        "AP75": 0.2916965794840131,
+        "AR": 0.6579439252336449,
+        "recall50": 0.9257528556593977
+      },
+      "ship": {
+        "gt": 594,
+        "AP": 0.7438259933312955,
+        "AP50": 0.9637723992216471,
+        "AP75": 0.8926555213419879,
+        "AR": 0.85,
+        "recall50": 1.0
+      },
+      "plane": {
+        "gt": 3676,
+        "AP": 0.8621851423028138,
+        "AP50": 0.9900744376683822,
+        "AP75": 0.9818822238999243,
+        "AR": 0.9517138193688792,
+        "recall50": 0.999727965179543
+      },
+      "macro": {
+        "AP": 0.6502456195214723,
+        "AP50": 0.8722922178635542,
+        "AP75": 0.7220781082419752,
+        "AR": 0.8198859148675081
+      }
+    }
+  }
+}

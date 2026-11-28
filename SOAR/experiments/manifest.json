@@ -1,0 +1,274 @@
+{
+  "source_repository": "https://github.com/facias914/SLIP-RS.git",
+  "source_root": "mmdetection_sliprs/work_dirs",
+  "reference": "transport_singlehead_intersep_roi16_w0p4_intraorth_w0p05_warmup1000_highconfbg_fixed3mean_axis500_gpu45_bs4_2ep_20261117_121721",
+  "experiments": {
+    "transport_singlehead_intersep_roi16_w0p05_nointraorth_noaxis_seed3407_gpu23_bs4_2ep_20261109_230347": {
+      "source": "transport_singlehead_bhcl_roi16_w0p05_noort_noaxis_seed3407_gpu23_bs4_2ep_20261109_230347",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 12,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi16_w0p1_nointraorth_noaxis_seed3407_gpu01_bs4_2ep_20261110_095718": {
+      "source": "transport_singlehead_bhcl_roi16_w0p1_noort_noaxis_seed3407_gpu01_bs4_2ep_20261110_095718",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 12,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi16_w0p2_nointraorth_noaxis_seed3407_gpu23_bs4_2ep_20261110_185824": {
+      "source": "transport_singlehead_bhcl_roi16_w0p2_noort_noaxis_seed3407_gpu23_bs4_2ep_20261110_185824",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 12,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi16_w0p4_nointraorth_noaxis_seed3407_gpu01_bs4_2ep_20261110_211805": {
+      "source": "transport_singlehead_bhcl_roi16_w0p4_noort_noaxis_seed3407_gpu01_bs4_2ep_20261110_211805",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 10,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi16_w0p4_intraorth_w0p05_warmup500_highconfbg_fixed3mean_axis500_gpu01_bs4_2ep_rerun_20261114_204413": {
+      "source": "transport_singlehead_bhcl_roi16_w0p4_ort_w0p05_warmup500_highconfbg_fixed3mean_axis500_gpu01_bs4_2ep_rerun_20261114_204413",
+      "removed": [],
+      "changed": 5,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi16_w0p6_nointraorth_noaxis_seed3407_gpu45_bs4_2ep_20261111_090737": {
+      "source": "transport_singlehead_bhcl_roi16_w0p6_noort_noaxis_seed3407_gpu45_bs4_2ep_20261111_090737",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 10,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi32_w0p05_nointraorth_noaxis_seed3407_gpu23_bs4_2ep_20261110_091041": {
+      "source": "transport_singlehead_bhcl_roi32_w0p05_noort_noaxis_seed3407_gpu23_bs4_2ep_20261110_091041",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 16,
+      "has_config": true
+    },
+    "transport_singlehead_intersep_roi8_w0p05_nointraorth_noaxis_seed3407_gpu01_bs4_2ep_20261109_231923": {
+      "source": "transport_singlehead_bhcl_roi8_w0p05_noort_noaxis_seed3407_gpu01_bs4_2ep_20261109_231923",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 14,
+      "has_config": true
+    },
+    "transport_singlehead_nointraorth_noaxis_baseline_seed3407_gpu01_bs4_2ep_20261109_093239": {
+      "source": "transport_singlehead_noort_noaxis_baseline_seed3407_gpu01_bs4_2ep_20261109_093239",
+      "removed": [
+        "EXPERIMENT.md",
+        "code/allfine_withinmajor.py",
+        "code/build_class_hard_background.py",
+        "code/build_class_visual_axes.py",
+        "code/calibrate_classaxis_scales.py",
+        "code/class_hard_background.py",
+        "code/finalize_class_hard_background.py",
+        "code/prepare_shared_hard_background.py",
+        "code/retest_best.py",
+        "code/run_hard_background_pipeline.py",
+        "code/run_shared_hard_background_pipeline.py",
+        "code/singlehead_class_axis_hook.py",
+        "code/verify_intersep_combined.py",
+        "code/verify_class_hard_background.py",
+        "code/verify_classaxis_fixed.py",
+        "code/verify_corrected_pairing.py",
+        "code/verify_finepair.py",
+        "code/verify_fixed3.py",
+        "code/verify_highconfidence_background.py",
+        "code/verify_intraorth_warmup.py",
+        "source_snapshot/mmdet/models/SLIP_RS/finepair_reduction.py"
+      ],
+      "changed": 8,
+      "has_config": true
+    },
+    "transport_singlehead_intraorth_w0p025_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu23_bs4_2ep_20261113_083652": {
+      "source": "transport_singlehead_ort_w0p025_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu23_bs4_2ep_20261113_083652",
+      "removed": [
+        "code/verify_intersep_combined.py",
+        "code/verify_intraorth_warmup.py"
+      ],
+      "changed": 7,
+      "has_config": true
+    },
+    "transport_singlehead_intraorth_w0p05_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu01_bs4_2ep_20261112_213158": {
+      "source": "transport_singlehead_ort_w0p05_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu01_bs4_2ep_20261112_213158",
+      "removed": [
+        "code/verify_intersep_combined.py",
+        "code/verify_intraorth_warmup.py"
+      ],
+      "changed": 7,
+      "has_config": true
+    },
+    "transport_singlehead_intraorth_w0p1_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu01_bs4_2ep_20261113_083652": {
+      "source": "transport_singlehead_ort_w0p1_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu01_bs4_2ep_20261113_083652",
+      "removed": [
+        "code/verify_intersep_combined.py",
+        "code/verify_intraorth_warmup.py"
+      ],
+      "changed": 7,
+      "has_config": true
+    },
+    "transport_singlehead_intraorth_w0p2_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu45_bs4_2ep_20261113_090742": {
+      "source": "transport_singlehead_ort_w0p2_knownfine_classhardbg_p0p5_bgmargin_nms_fixed3mean_axis500_gpu45_bs4_2ep_20261113_090742",
+      "removed": [
+        "code/verify_intersep_combined.py",
+        "code/verify_intraorth_warmup.py"
+      ],
+      "changed": 7,
+      "has_config": true
+    }
+  },
+  "reference_source": "transport_singlehead_bhcl_roi16_w0p4_ort_w0p05_warmup1000_highconfbg_fixed3mean_axis500_gpu45_bs4_2ep_20261117_121721"
+}
