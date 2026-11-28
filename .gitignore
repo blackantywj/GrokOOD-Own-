@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+/dist/
+/build/
+/work_dirs/
+/configs/local.ini
+/SOAR/config.local.py

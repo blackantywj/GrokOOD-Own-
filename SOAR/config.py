@@ -392,3 +392,10 @@ transport_periodic_eval = True
 transport_subset_audit = '/storage/disk1/ywj/SLIP-RS/mmdetection_sliprs/transport_migration/assets/test5_seed3407_audit.json'
 gpu_ids = range(0, 2)
 find_unused_parameters = True
+
+# Optional shared image root for GrokOOD experiments; annotations may live elsewhere.
+import os
+if os.environ.get('GROKOOD_DATA_ROOT'):
+    data['train']['img_prefix'] = os.path.join(os.environ['GROKOOD_DATA_ROOT'], 'train', 'images')
+    for __split in ('val', 'test'):
+        data[__split]['img_prefix'] = os.path.join(os.environ['GROKOOD_DATA_ROOT'], 'test', 'images')

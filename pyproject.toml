@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "GrokOOD"
+version = "0.2.0"
+description = "Shared experiment launcher for remote sensing detection methods"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["optional-dependencies"]
+
+[project.scripts]
+grokood = "grokood.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.dynamic.optional-dependencies]
+soar = {file = ["SOAR/source_snapshot/requirements/runtime.txt", "SOAR/source_snapshot/CLIP/requirements.txt"]}

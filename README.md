@@ -1,22 +1,62 @@
 # GrokOOD
 
-**Out-of-distribution generalization for remote sensing object detection and recognition.** A detector trained on clear aerial imagery may miss familiar objects when the image resolution changes. It may also miss an unfamiliar type of vehicle even when the sensor stays the same. GrokOOD brings together research on both questions: what changes in the **imagery**, and what changes in the **objects** a detector must recognize.
+GrokOOD studies how remote sensing detectors perform when the objects they encounter differ from those seen during training. Each method keeps its own model code and configuration. A small Python launcher shares machine and training settings across experiments.
 
-## Explore the projects
-
-| Project | Research question | Available here |
+| Method | Research question | Resources |
 | --- | --- | --- |
-| [GenBench-RS](generalization_benchmark/README.md) | How does detection performance change with sensor, resolution, geography, weather, object scale and density, or image corruption? | Benchmark design, proposed metrics, and a code scaffold. |
-| [VariantGen](variant_generalization/README.md) | When one object variant is held out during training, can an oriented detector still localize it and distinguish among the variants it has seen? | Leave-one-variant-out protocol description and a code scaffold. |
-| [SOAR](SOAR/README.md) | Can a detector recognize an unseen subclass under a familiar label, such as a previously unseen bus as a *vehicle*? | Training and evaluation code, dataset and checkpoint links, and reported results. |
-| [Survey](review/README.md) | How do distribution shifts in remote sensing differ, and how are they evaluated? | Overview of the field, its terminology, and the survey outline. |
+| [SOAR](SOAR/README.md) | Can a detector recognize an unseen subclass, such as a bus, under a familiar label such as *vehicle*? | [Results](SOAR/README.md#results) · [Data and checkpoints](SOAR/README.md#data-and-checkpoints) · [Evaluation](SOAR/README.md#evaluation) |
 
-## Run an experiment with SOAR
+## Install once
 
-SOAR (*Separation and Orthogonal Axis Regularization*) builds on SLIP-RS. Its two training objectives, InterSep and IntraOrth, separate superclasses while limiting how much subclass differences affect foreground–background discrimination. The detector keeps the same output labels and adds no inference-time computation.
+From this checkout, in a Python 3.10+ environment:
 
-1. Follow the [SOAR installation guide](SOAR/README.md#installation) from the `SOAR/` directory. It uses the bundled detector code and MMCV-full 1.7.2.
-2. Download the [dataset and matching checkpoint](SOAR/README.md#data-and-checkpoints). The [reproduction notes](SOAR/docs/reproduction.md) list the paths and assets needed for a local configuration.
-3. Follow the [matched evaluation procedure](SOAR/README.md#evaluation) to score seen and unseen subclasses separately, or use the [training guide](SOAR/README.md#training) to train a model.
+```bash
+python -m pip install -e .
+grokood list
+grokood train soar --dry-run
+```
 
-On the SGOD benchmark, SOAR reports **75.06% overall AP on seen subclasses** and **65.59% on unseen subclasses**, averaged across vehicle, ship, and aircraft. The [results table and detection examples](SOAR/README.md#results) show how those scores compare with other detectors.
+The launcher itself needs no GPU or deep learning framework. For **SOAR training**, use the Python 3.10, PyTorch, torchvision and MMCV-full versions in the [method installation guide](SOAR/README.md#installation), then run `python -m pip install -e '.[soar]'` from the repository root for the remaining Python dependencies. The launcher runs methods from the checkout; from elsewhere use `grokood --root /path/to/GrokOOD-Own- list`.
+
+## Configure a run
+
+| Scope | File | What it controls |
+| --- | --- | --- |
+| All methods | [configs/common.ini](configs/common.ini) | Process count, seed, and parent output directory. |
+| One method | [configs/methods/soar.ini](configs/methods/soar.ini) | Training script and model config; may also override shared settings. |
+| This machine | `configs/local.ini` (untracked) | Local overrides, shared by all methods. |
+
+Settings are read in that order; later values replace earlier ones with the same section and key. For example, to use one GPU and point compatible methods at the same images, create `configs/local.ini`:
+
+```ini
+[run]
+processes = 1
+
+[environment]
+GROKOOD_DATA_ROOT = /datasets/transport_open_set
+```
+
+SOAR reads training images from `train/images` and validation/test images from `test/images` under this root. Set the annotation, weight, and axis-cache paths separately in a local copy of the model config as described in the [reproduction guide](SOAR/docs/reproduction.md):
+
+```bash
+cp SOAR/config.py SOAR/config.local.py
+# Edit SOAR/config.local.py for your assets before training.
+grokood train soar --config SOAR/config.local.py --dry-run
+CUDA_VISIBLE_DEVICES=0 grokood train soar --config SOAR/config.local.py
+```
+
+Outputs default to `work_dirs/<method>/`. Change `[run] output_root` for a separate run. The original [SOAR training](SOAR/README.md#training) and matched evaluation commands also remain available.
+
+## Add a method
+
+1. Put the implementation, model config and Bash training script in their own directory, for example `MyMethod/`.
+2. Add `configs/methods/my_method.ini`. The filename becomes the CLI name; paths below are relative to the checkout root.
+
+   ```ini
+   [method]
+   launcher = MyMethod/train.sh
+   config = MyMethod/config.py
+   ```
+
+3. Have the script use `PYTHON` (the active interpreter), `CONFIG`, `WORK_DIR`, `SEED`, and `NPROC_PER_NODE`. Additional shared paths or settings arrive through `[environment]`; the method decides how to use them. The launcher starts the script from the checkout root.
+4. Run `grokood list` and `grokood train my_method --dry-run` to check registration and resolved settings. No change to the installer or CLI is required.
