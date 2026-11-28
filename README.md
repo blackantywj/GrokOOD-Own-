@@ -1,10 +1,14 @@
 # GrokOOD
 
-GrokOOD studies how remote sensing detectors perform when the objects they encounter differ from those seen during training. Each method keeps its own model code and configuration. A small Python launcher shares machine and training settings across experiments.
+**GrokOOD is a research toolbox for out-of-distribution (OOD) generalization in remote sensing object detection and recognition.** Its central question is how well a model trained under one set of conditions performs under another. The shift can come from the imagery (for example, a different sensor or geographic region) or from the objects themselves (for example, a subclass absent during training).
 
-| Method | Research question | Resources |
+Methods share an experiment launcher and common run settings. Each subproject defines its own research question, model, data, and evaluation protocol.
+
+## Current subprojects
+
+| Subproblem | Method | Resources |
 | --- | --- | --- |
-| [SOAR](SOAR/README.md) | Can a detector recognize an unseen subclass, such as a bus, under a familiar label such as *vehicle*? | [Results](SOAR/README.md#results) · [Data and checkpoints](SOAR/README.md#data-and-checkpoints) · [Evaluation](SOAR/README.md#evaluation) |
+| Subclass-generalizable object detection: can a detector label an unseen subclass, such as a bus, under a known superclass such as *vehicle*? | [SOAR](SOAR/README.md) | [Results](SOAR/README.md#results) · [Data and checkpoints](SOAR/README.md#data-and-checkpoints) · [Evaluation](SOAR/README.md#evaluation) |
 
 ## Install once
 
@@ -13,7 +17,6 @@ From this checkout, in a Python 3.10+ environment:
 ```bash
 python -m pip install -e .
 grokood list
-grokood train soar --dry-run
 ```
 
 The launcher itself needs no GPU or deep learning framework. For **SOAR training**, use the Python 3.10, PyTorch, torchvision and MMCV-full versions in the [method installation guide](SOAR/README.md#installation), then run `python -m pip install -e '.[soar]'` from the repository root for the remaining Python dependencies. The launcher runs methods from the checkout; from elsewhere use `grokood --root /path/to/GrokOOD-Own- list`.
@@ -35,6 +38,8 @@ processes = 1
 [environment]
 GROKOOD_DATA_ROOT = /datasets/transport_open_set
 ```
+
+### Example: SOAR
 
 SOAR reads training images from `train/images` and validation/test images from `test/images` under this root. Set the annotation, weight, and axis-cache paths separately in a local copy of the model config as described in the [reproduction guide](SOAR/docs/reproduction.md):
 

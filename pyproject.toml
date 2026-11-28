@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "GrokOOD"
 version = "0.2.0"
-description = "Shared experiment launcher for remote sensing detection methods"
+description = "Research toolbox for out-of-distribution generalization in remote sensing object detection and recognition"
 readme = "README.md"
 requires-python = ">=3.10"
 dynamic = ["optional-dependencies"]
